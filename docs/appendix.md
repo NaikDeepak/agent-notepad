@@ -91,6 +91,13 @@ Exact settings for each CLI: [`permissions.md`](permissions.md).
   dangerous flags (`rg --pre`, `git grep -O`, `git diff/log --ext-diff`), multi-line or wrapped commands,
   and anything naming secret files (`.env`, keys) wait for a decision. Inside double quotes `&`, `|`, `;`
   are plain text, but `$…` and backticks still need a human; inside single quotes everything is plain text.
+- Test runners and npm are approved only with no options after them (except `-v` / `-q`): options like
+  `go test -exec`, `pytest -p`, `cargo --config`, `npm --script-shell` or `vitest --config` run other programs.
+- Reads stay in the repo: an absolute path, `~` or `..` (also in `--opt=value`) needs a human. `collab.sh` is exempt,
+  since its arguments are message text.
+- The screen is untrusted: the agent, a file it prints, or a test's output can draw a fake permission prompt. The
+  watcher auto-approves only a well-formed prompt: exactly one marker and one question on screen, the marker on its
+  own header line, and options read only from the lines after the question. Anything else waits for a decision.
 - Git commands (including `git status`, via `core.fsmonitor`, and `git diff/log/show` via textconv / external-diff)
   can run programs set in git config; the watcher cannot see that.
 - It picks the approval option by reading its text: plain "Yes" (this command only) first, "this conversation" only
