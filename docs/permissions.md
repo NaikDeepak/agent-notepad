@@ -24,7 +24,9 @@ Keep deploy and production-migration commands **not** allowed, so they always pr
 logs them to `.collab/approvals.log`. Everything else stops and wakes the lead (or you).
 
 - Start it in the builder's worktree: `tmux new-session -d -s agy -c ../<repo>-wt-agy` then `tmux send-keys -t agy 'agy' Enter`.
-- Answer "this conversation" (not "persist to settings") so approvals end with the session.
+- Answer plain "Yes" (this command only). Avoid "this conversation": some CLIs scope it to the command's first word,
+  so approving `npx -y pnpm test` would allow every `npx` command (installs included) for the rest of the session.
+  Never "persist to settings".
 - Never start it with `--dangerously-skip-permissions`.
 
 **Headless (`agy -p "<task>"`)** can't ask, so it denies everything that isn't allowed in

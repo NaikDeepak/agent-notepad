@@ -22,7 +22,10 @@ scripts/collab.sh claim <me> "<branch> · <files/area>"
 scripts/collab.sh post <me> <claude|agy|codex|human|all> "<message>"
 scripts/collab.sh handoff <me> <other> "<branch> · <done> · <next>"
 scripts/collab.sh release <me> "<note>"
+scripts/collab.sh agents                          # list valid names
 scripts/collab.sh cost                            # tokens and cost per agent and model
+scripts/collab.sh usage-import ...                # lead only: import usage from a CLI's own log (see the script header)
+scripts/collab.sh summary "<task>"                # lead only: timeline, review rounds, cost for a task
 ```
 
 ## Protocol

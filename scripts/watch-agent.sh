@@ -157,12 +157,14 @@ extract_cmd() {
   printf '%s' "$res"
 }
 
-# Pick the option number to approve: prefer "this conversation/session", else plain "Yes". Never "always"
-# persisted to settings, never "No".
+# Pick the option number to approve: prefer plain "Yes" (this command only). Fall back to "this conversation/session"
+# only when no plain Yes exists. Never "always" persisted to settings, never "No". The conversation-wide option is a
+# trap: some CLIs scope it to the command's FIRST WORD, so approving `npx -y pnpm test` would silently allow every
+# `npx` command (including installs) for the rest of the session.
 pick_option() {
   local screen="$1" n
-  n=$(printf '%s\n' "$screen" | grep -iE '^[> ]*[0-9]+\. .*yes.*(this conversation|this session)' | grep -viE 'persist|settings' | head -1 | sed -E 's/^[> ]*([0-9]+)\..*/\1/')
-  [[ -z "$n" ]] && n=$(printf '%s\n' "$screen" | grep -iE '^[> ]*[0-9]+\. yes' | grep -viE 'always|persist' | head -1 | sed -E 's/^[> ]*([0-9]+)\..*/\1/')
+  n=$(printf '%s\n' "$screen" | grep -iE '^[> ]*[0-9]+\. yes' | grep -viE 'always|persist|this conversation|this session' | head -1 | sed -E 's/^[> ]*([0-9]+)\..*/\1/')
+  [[ -z "$n" ]] && n=$(printf '%s\n' "$screen" | grep -iE '^[> ]*[0-9]+\. .*yes.*(this conversation|this session)' | grep -viE 'persist|settings' | head -1 | sed -E 's/^[> ]*([0-9]+)\..*/\1/')
   printf '%s' "$n"
 }
 
