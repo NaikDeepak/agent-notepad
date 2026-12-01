@@ -93,7 +93,8 @@ Exact settings for each CLI: [`permissions.md`](permissions.md).
   are plain text, but `$…` and backticks still need a human; inside single quotes everything is plain text.
 - Git commands (including `git status`, via `core.fsmonitor`, and `git diff/log/show` via textconv / external-diff)
   can run programs set in git config; the watcher cannot see that.
-- It picks the approval option by reading its text: "this conversation" first, never "persist to settings" or "No".
+- It picks the approval option by reading its text: plain "Yes" (this command only) first, "this conversation" only
+  when no plain Yes exists (some CLIs scope it to the first word, e.g. every `npx`), never "persist to settings" or "No".
 - Builders work in their own worktree on their own branch. Only the lead merges; only you say "deploy".
 
 ## G. Command reference

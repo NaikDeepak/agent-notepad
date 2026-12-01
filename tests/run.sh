@@ -198,7 +198,9 @@ safe   'git grep --or'
 safe   'git branch -a'
 three=$'Run this command?\n> 1. Yes, run command\n  2. Yes, and always allow in this conversation for commands that start with \'ls\'\n  3. Yes, and always allow (Persist to settings.json)\n  4. No, cancel'
 two=$'Run this command?\n> 1. Yes\n  2. No'
-check "picks 'this conversation', not a fixed number" '[[ $(pick_option "$three") == 2 ]]'
+check "picks plain Yes (this command only), not 'this conversation'" '[[ $(pick_option "$three") == 1 ]]'
+conv_only=$'Run this command?\n> 1. Yes, and always allow in this conversation\n  2. No, cancel'
+check "falls back to 'this conversation' only when no plain Yes" '[[ $(pick_option "$conv_only") == 1 ]]'
 check "on a Yes/No prompt picks Yes (1), never No"   '[[ $(pick_option "$two") == 1 ]]'
 wrap_q_screen=$'Requesting permission for:\n   ls src\n   && rm -rf build?\nRun this command?\n> 1. Yes\n'
 wrap_q_cmd=$(extract_cmd "$wrap_q_screen")
@@ -222,9 +224,9 @@ FAKE
   tmux new-session -d -s "$S" -x 200 -y 50 "$TMP/fake-agent.sh $TMP/choices"
   out=$(cd "$T" && WATCH_INTERVAL=1 scripts/watch-agent.sh "$S" agy claude 1 2>&1)
   tmux kill-session -t "$S" 2>/dev/null
-  check "safe prompt approved with the 'this conversation' option" 'grep -qx "chose 2 for git status" $TMP/choices'
+  check "safe prompt approved with plain Yes (this command only)" 'grep -qx "chose 1 for git status" $TMP/choices'
   check "unsafe prompt stops and wakes the lead" 'printf "%s" "$out" | grep -q "PROMPT (needs decision): rm -rf build"'
-  check "approval is logged"                  'grep -q "option 2 | git status" $T/.collab/approvals.log'
+  check "approval is logged"                  'grep -q "option 1 | git status" $T/.collab/approvals.log'
 
   cat > "$TMP/fake-agent-wrap.sh" <<'FAKE'
 #!/usr/bin/env bash

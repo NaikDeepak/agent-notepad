@@ -28,6 +28,9 @@ gpt-5.3-codex       1.75   14     0.175   0       0
 # Google (Antigravity / Gemini). Source: https://ai.google.dev/gemini-api/docs/pricing (checked 2026-10-10)
 # agy model names carry an effort suffix (gemini-3.8-flash-high); `cost` strips it to find the price.
 # Gemini bills context-cache storage per hour, not per write; that isn't in the logs, so it isn't counted.
+# Gemini 4 Neon. Source: https://www.mindstudio.ai/blog/gemini-4-neon-pricing-benchmarks (third-party, 2026-11-19;
+# checked 2026-11-27; confirm on Google's page). Output includes thinking tokens. No context tier stated.
+gemini-4-neon       3      15     0.15    0       0
 gemini-3.8-flash    0.75   3.75   0.075   0       0       # intro price until 2026-12-31; from 2027: 1.50 7.50 0.15
 gemini-3.6-flash    0.75   3.75   0.075   0       0       # intro price until 2026-12-31; from 2027: 1.50 7.50 0.15
 gemini-3.1-pro*     2      12     0.20    0       0       # prompts up to 200K; longer prompts: 4 18 0.40
